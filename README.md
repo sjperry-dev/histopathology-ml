@@ -1,27 +1,36 @@
-# Where did the other cells go?
+# Classifying cells in colon tissue images
 
-My four-class SVM got about three quarters of the test images right. Of the 377 cells labelled ‘others’, it got 74 right. It called 172 of them fibroblasts.
+My SVM got 75% of the cell types right. The figure that stood out to me was the 20% recall for ‘others’.
 
-![Recall ranges from 91% for epithelial cells to 20% for others](recall.svg)
+Of the 377 cells in that group, it called 172 fibroblasts and got 74 right.
 
-That also helps explain why the fibroblast results look so different depending on which number you read. The model picked up 178 of 235 fibroblasts, but only 178 of its 409 fibroblast predictions were correct.
+![Recall by cell type, from 91% for epithelial cells to 20% for others](recall.svg)
 
-## Checking the numbers
+You can see the same problem from the other end. The model picked up 178 of the 235 fibroblasts, which sounds fairly good until you see that it labelled 409 cells as fibroblasts.
 
-Run `python errors.py` with Python 3.10+ to calculate precision, recall, F1 and accuracy and redraw the chart. Run `python -m unittest -v` to check the result against the original output. No packages or image downloads are needed.
+## What I tried
 
-[The counts](errors.py) come from the saved confusion matrix in my RMIT experiment. The calculation and chart are a new, AI-assisted analysis. An absent class scores zero. Transposing the matrix would swap precision and recall and leave macro F1 unchanged, so the tests check individual recalls too.
+I split the data by patient. Some patients had a lot more images than others and I didn't want cells from the same person in both training and testing. The binary task had extra images without a cell type, so I did the splits separately.
 
-| Task | Test crops | Model | Macro F1 |
-| --- | ---: | --- | ---: |
-| Cell type | 2,359 | RBF SVM | 0.6276 |
-| Binary cancer label | 3,580 | RBF SVM | 0.9046 |
-| Binary cancer label | 3,580 | CNN | 0.8822 |
+For the binary task I compared the colour and contrast in the centre of each crop with the whole image. I added those features to 100 principal components and chose the SVM threshold on the validation set. That model finished ahead of the CNN I trained with flips and small rotations.
 
-## Why two test sets?
+| Task | Model | Test images | Macro F1 |
+| --- | --- | ---: | ---: |
+| Four cell types | RBF SVM | 2,359 | 0.6276 |
+| Binary cancer label | RBF SVM | 3,580 | 0.9046 |
+| Binary cancer label | CNN | 3,580 | 0.8822 |
 
-Some images had a binary label only. I split patients separately for each task, then selected all the crops for those patients. Splitting individual images could put tissue from the same person on both sides of the split.
+These are saved results from my RMIT work. I looked at test results during development, so I'd want a fresh set of patients for another comparison. The labels apply to image crops. I didn't evaluate patient diagnoses.
 
-For the binary task I combined 100 principal components with colour and contrast features and chose the decision threshold on validation scores. The SVM finished ahead of my augmented CNN on this split. That doesn't establish a general advantage for SVMs.
+## Recalculating the four-class results
 
-These are historical results. Only the four-class metrics are recalculated here. I inspected test results during development, so a fresh comparison needs untouched patients. The course image files and patient mapping aren't included. Aggregate counts can't tell us whether a handful of patients accounted for most errors. This is an image classification experiment with no clinical validation.
+With Python 3.10 or later, run
+
+```sh
+python errors.py
+python -m unittest -v
+```
+
+[errors.py](errors.py) uses the counts from my original confusion matrix to recalculate the scores and draw the chart. The tests check recall as well as F1 because swapping the rows and columns would leave F1 unchanged.
+
+I used AI assistance for this follow-up analysis. The training images and patient records aren't included, and these commands don't retrain the models.
