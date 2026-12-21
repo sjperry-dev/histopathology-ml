@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245">
+<rect width="640" height="245" fill="#f5f5ed"/>
+<g font-family="sans-serif" font-size="17" fill="#183637">
+<text x="22" y="31">Recall by true label · four-class SVM</text>
+<text x="22" y="72">epithelial</text>
+<rect x="150" y="54" width="360.00" height="24" fill="#dde4dd"/>
+<rect x="150" y="54" width="328.47" height="24" fill="#14695e"/>
+<text x="534" y="72">91.2%</text>
+<text x="22" y="118">fibroblast</text>
+<rect x="150" y="100" width="360.00" height="24" fill="#dde4dd"/>
+<rect x="150" y="100" width="272.68" height="24" fill="#14695e"/>
+<text x="534" y="118">75.7%</text>
+<text x="22" y="164">inflammatory</text>
+<rect x="150" y="146" width="360.00" height="24" fill="#dde4dd"/>
+<rect x="150" y="146" width="286.05" height="24" fill="#14695e"/>
+<text x="534" y="164">79.5%</text>
+<text x="22" y="210">others</text>
+<rect x="150" y="192" width="360.00" height="24" fill="#dde4dd"/>
+<rect x="150" y="192" width="70.66" height="24" fill="#b94e28"/>
+<text x="534" y="210">19.6%</text>
+</g></svg>
